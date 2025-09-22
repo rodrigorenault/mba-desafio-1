@@ -1,9 +1,3 @@
-#!/usr/bin/env python3
-"""
-Search functionality for semantic search system.
-Uses the exact prompt template provided in requirements.
-"""
-
 import os
 import logging
 from typing import List, Tuple
@@ -15,7 +9,6 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGener
 from langchain_postgres import PGVector
 from langchain.schema import Document
 from langchain.prompts import PromptTemplate
-from langchain.chains import LLMChain
 
 # Load environment variables
 load_dotenv()
@@ -110,11 +103,6 @@ def get_llm():
 
 
 def search_prompt(question=None):
-    """
-    Create and return a search chain for answering questions.
-    Follows the exact requirements: vectorize question, search k=10 results, 
-    assemble prompt, call LLM.
-    """
     try:
         # Initialize components
         embeddings = get_embeddings()
@@ -134,8 +122,8 @@ def search_prompt(question=None):
             input_variables=["contexto", "pergunta"]
         )
         
-        # Create LLM chain
-        chain = LLMChain(llm=llm, prompt=prompt)
+        # Create modern chain using RunnableSequence (prompt | llm)
+        chain = prompt | llm
         
         def search_and_answer(question: str) -> str:
             """
@@ -164,8 +152,6 @@ def search_prompt(question=None):
                 # Extract text from response if it's a dict/object
                 if hasattr(response, 'content'):
                     response = response.content
-                elif isinstance(response, dict) and 'text' in response:
-                    response = response['text']
                 
                 return response.strip()
                 
@@ -179,19 +165,3 @@ def search_prompt(question=None):
     except Exception as e:
         logger.error(f"Failed to initialize search: {e}")
         return None
-
-
-# For testing
-if __name__ == "__main__":
-    try:
-        search_func = search_prompt()
-        if search_func:
-            # Test with a sample question
-            test_question = "Qual o faturamento da empresa?"
-            response = search_func(test_question)
-            print(f"Question: {test_question}")
-            print(f"Response: {response}")
-        else:
-            print("Failed to initialize search system")
-    except Exception as e:
-        print(f"Test failed: {e}")
