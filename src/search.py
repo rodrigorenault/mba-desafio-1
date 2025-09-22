@@ -53,7 +53,6 @@ RESPONDA A "PERGUNTA DO USUÁRIO\""""
 
 
 def get_embeddings():
-    """Initialize embeddings based on provider configuration."""
     if EMBEDDING_PROVIDER == "openai":
         if not OPENAI_API_KEY:
             raise ValueError("OPENAI_API_KEY is required for OpenAI provider")
@@ -73,7 +72,6 @@ def get_embeddings():
 
 
 def get_llm():
-    """Initialize LLM based on provider configuration."""
     if EMBEDDING_PROVIDER == "openai":
         if not OPENAI_API_KEY:
             raise ValueError("OPENAI_API_KEY is required for OpenAI provider")
@@ -120,13 +118,6 @@ def search_prompt(question=None):
         chain = prompt | llm
         
         def search_and_answer(question: str) -> str:
-            """
-            Complete search pipeline as required:
-            1. Vectorize the question
-            2. Search 10 most relevant results (k=10)
-            3. Assemble prompt and call LLM
-            4. Return response
-            """
             try:
                 # Step 1 & 2: Vectorize question and search (k=10 as required)
                 results = vector_store.similarity_search_with_score(question, k=10)

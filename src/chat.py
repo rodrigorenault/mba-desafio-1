@@ -9,10 +9,6 @@ logger = logging.getLogger(__name__)
 
 
 def main():
-    """
-    Main CLI chat interface following the exact requirements.
-    Provides interactive question-answer loop.
-    """
     print("Inicializando sistema de busca semântica...")
     
     # Initialize search chain
