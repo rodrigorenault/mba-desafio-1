@@ -33,7 +33,6 @@ logger = logging.getLogger(__name__)
 
 
 def calculate_file_hash(file_path: str) -> str:
-    """Calculate SHA256 hash of a file."""
     hash_sha256 = hashlib.sha256()
     with open(file_path, "rb") as f:
         for chunk in iter(lambda: f.read(4096), b""):
@@ -42,7 +41,6 @@ def calculate_file_hash(file_path: str) -> str:
 
 
 def check_document_exists(vector_store: PGVector, file_hash: str) -> bool:
-    """Check if a document with the given hash already exists in the vector store."""
     try:
         # Search for documents with the specific file hash
         results = vector_store.similarity_search(
@@ -57,7 +55,6 @@ def check_document_exists(vector_store: PGVector, file_hash: str) -> bool:
 
 
 def clear_document_by_hash(vector_store: PGVector, file_hash: str) -> bool:
-    """Clear all documents with the given hash from the vector store."""
     try:
         # This would require direct database access since PGVector doesn't expose delete by filter
         # For now, we'll log a warning that manual cleanup may be needed
