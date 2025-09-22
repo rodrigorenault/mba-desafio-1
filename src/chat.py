@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-CLI Chat Interface for Semantic Search System.
-Follows the exact requirements for interactive CLI.
-"""
-
 import sys
 import logging
 from search import search_prompt

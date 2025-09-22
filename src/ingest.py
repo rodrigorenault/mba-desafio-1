@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-PDF Ingestion Script for Semantic Search System.
-Follows the exact requirements from desafio-requirements.md
-"""
-
 import os
 import sys
 import logging
