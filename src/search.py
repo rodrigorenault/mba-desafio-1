@@ -30,6 +30,14 @@ GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Suppress HTTP request logs from httpx/openai
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("openai").setLevel(logging.WARNING)
+
+# Suppress LangChain deprecation warnings
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning, module="langchain")
+
 # Exact prompt template from requirements (keeping the original variable name)
 PROMPT_TEMPLATE = """CONTEXTO:
 {contexto}
@@ -138,11 +146,8 @@ def search_prompt(question=None):
             4. Return response
             """
             try:
-                logger.info(f"Searching for: {question}")
-                
                 # Step 1 & 2: Vectorize question and search (k=10 as required)
                 results = vector_store.similarity_search_with_score(question, k=10)
-                logger.info(f"Found {len(results)} similar documents")
                 
                 # Step 3: Assemble context from results
                 if not results:
@@ -155,7 +160,12 @@ def search_prompt(question=None):
                     contexto = "\n\n".join(context_parts) if context_parts else "Nenhum contexto relevante encontrado."
                 
                 # Step 4: Call LLM with assembled prompt
-                response = chain.run(contexto=contexto, pergunta=question)
+                response = chain.invoke({"contexto": contexto, "pergunta": question})
+                # Extract text from response if it's a dict/object
+                if hasattr(response, 'content'):
+                    response = response.content
+                elif isinstance(response, dict) and 'text' in response:
+                    response = response['text']
                 
                 return response.strip()
                 

@@ -89,12 +89,12 @@ python src/chat.py
 
 ```
 💬 Faça sua pergunta: Qual o faturamento da Empresa SuperTechIABrazil?
-💡 RESPOSTA: O faturamento foi de 10 milhões de reais.
+RESPOSTA: O faturamento foi de 10 milhões de reais.
 
 ---
 
 💬 Faça sua pergunta: Quantos clientes temos em 2024?
-💡 RESPOSTA: Não tenho informações necessárias para responder sua pergunta.
+RESPOSTA: Não tenho informações necessárias para responder sua pergunta.
 ```
 
 ### 🔧 Comandos Disponíveis no Chat
@@ -103,7 +103,7 @@ python src/chat.py
 - `sair`, `quit`, `exit` - Encerra o programa
 - Qualquer pergunta em linguagem natural sobre o documento
 
-### ⚙️ Configuração de Provedores
+### Configuração de Provedores
 
 #### OpenAI (Recomendado)
 - **Embeddings:** `text-embedding-3-small`
@@ -113,7 +113,7 @@ python src/chat.py
 - **Embeddings:** `models/embedding-001`
 - **LLM:** `gemini-1.5-flash`
 
-### 🛠️ Tecnologias Utilizadas
+### Tecnologias Utilizadas
 
 - **Linguagem:** Python
 - **Framework:** LangChain
@@ -123,7 +123,7 @@ python src/chat.py
 - **Chunking:** RecursiveCharacterTextSplitter (1000 chars, 150 overlap)
 - **Busca:** similarity_search_with_score (k=10)
 
-### 🗂️ Estrutura do Projeto
+### Estrutura do Projeto
 
 ```
 ├── docker-compose.yml    # Configuração PostgreSQL + pgVector
@@ -164,7 +164,7 @@ docker compose up -d
 - Processe o PDF em seções menores
 - Aumente a memória disponível para o Docker
 
-### 📊 Funcionamento Técnico
+### Funcionamento Técnico
 
 1. **Ingestão:**
    - Carrega PDF com PyPDFLoader

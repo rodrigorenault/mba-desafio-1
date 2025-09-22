@@ -104,23 +104,23 @@ def ingest_pdf():
         # Add documents to vector store
         vector_store.add_documents(chunks)
         
-        logger.info(f"✅ PDF ingestion completed successfully!")
-        logger.info(f"📊 Processed {len(documents)} pages into {len(chunks)} chunks")
-        print(f"✅ PDF ingestion completed: {PDF_PATH}")
-        print(f"📊 {len(chunks)} chunks stored in database")
+        logger.info(f"PDF ingestion completed successfully!")
+        logger.info(f"Processed {len(documents)} pages into {len(chunks)} chunks")
+        print(f"PDF ingestion completed: {PDF_PATH}")
+        print(f"{len(chunks)} chunks stored in database")
         
     except FileNotFoundError as e:
         logger.error(f"File not found: {e}")
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
         sys.exit(1)
     except ValueError as e:
         logger.error(f"Configuration error: {e}")
-        print(f"❌ Configuration Error: {e}")
+        print(f"Configuration Error: {e}")
         print("Please check your environment variables in .env file")
         sys.exit(1)
     except Exception as e:
         logger.error(f"Ingestion failed: {e}")
-        print(f"❌ Ingestion failed: {e}")
+        print(f"Ingestion failed: {e}")
         sys.exit(1)
 
 
