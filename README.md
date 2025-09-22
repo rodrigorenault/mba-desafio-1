@@ -74,10 +74,23 @@ python src/ingest.py
 ```
 
 Este comando irá:
-- Carregar o arquivo PDF especificado em `PDF_PATH`
+- Calcular hash SHA256 do arquivo PDF para detecção de duplicatas
+- Verificar se o documento já foi processado anteriormente
+- Carregar o arquivo PDF especificado em `PDF_PATH` (se não for duplicata)
 - Dividir o texto em chunks de 1000 caracteres com overlap de 150
 - Gerar embeddings usando o modelo configurado
 - Armazenar os vetores no PostgreSQL com pgVector
+
+**Prevenção de Duplicatas:**
+O sistema automaticamente detecta se um PDF já foi processado e pula a ingestão para evitar dados duplicados.
+
+```bash
+# Forçar re-ingestão mesmo se o arquivo já foi processado
+python src/ingest.py --force
+```
+
+**Opções disponíveis:**
+- `--force`: Força a re-ingestão mesmo se o documento já existir no banco
 
 #### 5. Rodar o chat
 
@@ -167,18 +180,27 @@ docker compose up -d
 ### Funcionamento Técnico
 
 1. **Ingestão:**
-   - Carrega PDF com PyPDFLoader
+   - Calcula hash SHA256 do arquivo PDF
+   - Verifica duplicatas no banco de dados
+   - Carrega PDF com PyPDFLoader (se não for duplicata)
    - Divide em chunks de 1000 caracteres (overlap 150)
+   - Adiciona metadata (hash, caminho, nome do arquivo) a cada chunk
    - Gera embeddings com modelo configurado
    - Armazena no PostgreSQL com pgVector
 
-2. **Busca:**
+2. **Prevenção de Duplicatas:**
+   - Cada arquivo é identificado por seu hash SHA256
+   - Sistema verifica automaticamente se já foi processado
+   - Pula ingestão se duplicata for detectada
+   - Opção `--force` permite re-ingestão forçada
+
+3. **Busca:**
    - Vetoriza a pergunta do usuário
    - Busca 10 resultados mais similares (k=10)
    - Monta contexto com os resultados
    - Gera resposta usando LLM com prompt específico
 
-3. **Regras de Resposta:**
+4. **Regras de Resposta:**
    - Responde apenas com base no contexto fornecido
    - Para perguntas fora do contexto: "Não tenho informações necessárias para responder sua pergunta."
    - Nunca inventa informações ou usa conhecimento externo
