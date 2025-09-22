@@ -19,17 +19,11 @@ DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localho
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
 # Suppress HTTP request logs from httpx/openai
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("openai").setLevel(logging.WARNING)
 
-# Suppress LangChain deprecation warnings
-import warnings
-warnings.filterwarnings("ignore", category=DeprecationWarning, module="langchain")
+logger = logging.getLogger(__name__)
 
 # Exact prompt template from requirements (keeping the original variable name)
 PROMPT_TEMPLATE = """CONTEXTO:
